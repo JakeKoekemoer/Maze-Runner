@@ -1,8 +1,10 @@
 #include "Util/Console/Console.h"
 #include <wtypes.h>
 #include "Util/Window/Window.h"
-#include "Util/ErrorHandle/ErrHandle.h";
+#include "Util/ErrorHandle/ErrHandle.h"
 #include "Util/RenderPipeline/DirectX.h"
+#include "Util/GameClock/GameClock.h"
+#include "Game/SceneManager/SceneManager.h"
 
 void ToggleTimestamps() {
 	Console::IncludeConsoleTimestamp();
@@ -63,11 +65,19 @@ void AttachDirectX() {
 	Console::WriteLine("DirectX GPU Fence setup succesful.");
 }
 
+void StartTicking() {
+	GameClock::Start();
+	Console::WriteLine("Game clock start successful.");
+}
+
 void MainLoop() {
 	MSG msg = {};
 	bool running = true;
 
 	while (running) {
+		// Tick over to the next value
+		GameClock::Tick();
+
 		while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
 			if (msg.message == WM_QUIT)
 				running = false;
@@ -75,8 +85,10 @@ void MainLoop() {
 			DispatchMessage(&msg);
 		}
 		
-		if (running)
+		if (running) {
+			SceneManager::Update(GameClock::GetDeltaTime());
 			DirectX::RenderFrame();
+		}
 	}
 }
 
@@ -85,6 +97,7 @@ int main() {
 	ToggleTimestamps();
 	CreateMainWindow();
 	AttachDirectX();
+	StartTicking();
 
 	// Actual Game Loop
 	MainLoop();

@@ -1,7 +1,8 @@
-﻿#include <d3d12.h>
-#include <dxgi1_4.h>;
+#include <d3d12.h>
+#include <dxgi1_4.h>
 #include "DirectX.h"
 #include "../Window/Window.h"
+#include "../../Game/SceneManager/SceneManager.h"
 
 #pragma region Fields
 
@@ -118,7 +119,7 @@ void DirectX::SetupCommandAllocatorAndList() {
 
 void DirectX::SetupGPUFence() {
 	device->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence));
-	fenceValue = 1;
+	fenceValue = 0;
 	fenceEvent = CreateEvent(nullptr, FALSE, FALSE, nullptr);
 }
 
@@ -166,6 +167,10 @@ void DirectX::SetRenderTargetViewHeap(ID3D12DescriptorHeap* renderTargetViewHeap
 	DirectX::renderTargetViewHeap = renderTargetViewHeap;
 }
 
+ID3D12GraphicsCommandList* DirectX::GetCommandList() {
+	return cmdList;
+}
+
 #pragma endregion Getters & Setters
 
 #pragma region Render Methods
@@ -201,6 +206,8 @@ void DirectX::RenderFrame() {
 	cmdList->OMSetRenderTargets(1, &rtvHandle, FALSE, nullptr);
 	float clearColor[] = { 0.0f, 0.2f, 0.4f, 1.0f };
 	cmdList->ClearRenderTargetView(rtvHandle, clearColor, 0, nullptr);
+
+	SceneManager::Render();
 
 	// 6. Transition back buffer: RENDER_TARGET → PRESENT
 	barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_RENDER_TARGET;

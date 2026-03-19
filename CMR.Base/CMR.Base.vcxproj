@@ -128,6 +128,7 @@
     <ClCompile Include="MazeMain.cpp" />
     <ClCompile Include="Util\Console\Console.cpp" />
     <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp" />
+    <ClCompile Include="Util\GameClock\GameClock.cpp" />
     <ClCompile Include="Util\RenderPipeline\DirectX.cpp" />
     <ClCompile Include="Util\Window\Window.cpp" />
     <ClCompile Include="Util\Window\WindowMsg.cpp" />
@@ -136,7 +137,9 @@
     <ClInclude Include="Game\SceneManager\SceneManager.h" />
     <ClInclude Include="Util\Console\Console.h" />
     <ClInclude Include="Util\ErrorHandle\ErrHandle.h" />
+    <ClInclude Include="Util\GameClock\GameClock.h" />
     <ClInclude Include="Util\RenderPipeline\DirectX.h" />
+    <ClInclude Include="Util\Scene\BaseScene.h" />
     <ClInclude Include="Util\Window\Window.h" />
     <ClInclude Include="Util\Window\WindowMsg.h" />
   </ItemGroup>

@@ -1,7 +1,6 @@
-#include <d3d12.h>
-#include <dxgi1_4.h>;
-
 #pragma once
+#include <d3d12.h>
+#include <dxgi1_4.h>
 
 class DirectX {
 	private:
@@ -58,4 +57,6 @@ class DirectX {
 
 		static ID3D12DescriptorHeap* GetRenderTargetViewHeap();
 		static void SetRenderTargetViewHeap(ID3D12DescriptorHeap* renderTargetViewHeap);
+
+		static ID3D12GraphicsCommandList* GetCommandList();
 };

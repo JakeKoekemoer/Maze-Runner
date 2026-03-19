@@ -1,6 +1,5 @@
-#include "../../Util/Scene/BaseScene.h"
-
 #pragma once
+#include "../../Util/Scene/BaseScene.h"
 
 class SceneManager {
 private:

@@ -52,6 +52,18 @@
     <Filter Include="Header Files\Game\SceneManager">
       <UniqueIdentifier>{f11c9032-3296-4c89-99c9-bf42f0836959}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Game">
+      <UniqueIdentifier>{c1a63a45-d5b7-4e63-9837-03956a14f438}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Game\SceneManager">
+      <UniqueIdentifier>{9e3b9e33-e2d2-4cde-af66-38c6f0a7833f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Util\GameClock">
+      <UniqueIdentifier>{f8f2012f-8291-4b95-9619-ea7233fa795d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Util\GameClock">
+      <UniqueIdentifier>{15df3a09-9580-495b-baa9-4280c1c862b0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MazeMain.cpp">
@@ -75,6 +87,9 @@
     <ClCompile Include="Game\SceneManager\SceneManager.cpp">
       <Filter>Source Files\Game\SceneManager</Filter>
     </ClCompile>
+    <ClCompile Include="Util\GameClock\GameClock.cpp">
+      <Filter>Source Files\Util\GameClock</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h">
@@ -97,6 +112,9 @@
     </ClInclude>
     <ClInclude Include="Game\SceneManager\SceneManager.h">
       <Filter>Header Files\Game\SceneManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Util\GameClock\GameClock.h">
+      <Filter>Header Files\Util\GameClock</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
