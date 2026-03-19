@@ -125,7 +125,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game\MainMenu\MainMenuScene.cpp" />
     <ClCompile Include="Game\SceneManager\SceneManager.cpp" />
+    <ClCompile Include="Game\Settings\SettingsScene.cpp" />
     <ClCompile Include="MazeMain.cpp" />
     <ClCompile Include="Util\Console\Console.cpp" />
     <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp" />
@@ -138,7 +140,9 @@
     <ClCompile Include="Util\Window\WindowMsg.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game\MainMenu\MainMenuScene.h" />
     <ClInclude Include="Game\SceneManager\SceneManager.h" />
+    <ClInclude Include="Game\Settings\SettingsScene.h" />
     <ClInclude Include="Util\Console\Console.h" />
     <ClInclude Include="Util\ErrorHandle\ErrHandle.h" />
     <ClInclude Include="Util\Font\FontRenderer.h" />

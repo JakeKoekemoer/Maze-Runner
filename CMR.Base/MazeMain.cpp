@@ -8,6 +8,7 @@
 #include "Util/Renderer/QuadRenderer.h"
 #include "Util/Font/FontRenderer.h"
 #include "Game/SceneManager/SceneManager.h"
+#include "Game/MainMenu/MainMenuScene.h"
 
 #pragma region Setup Methods
 
@@ -73,6 +74,10 @@ void AttachDirectX() {
 void StartTicking() {
 	GameClock::Start();
 	Console::WriteLine("Game clock start successful.");
+
+	SceneManager::SetScene(new MainMenuScene());
+	Console::WriteLine("Initial scene set: MainMenuScene.");
+	Console::WriteLine("");
 }
 
 void InitRenderers() {
