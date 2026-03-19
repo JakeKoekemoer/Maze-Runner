@@ -6,6 +6,8 @@
 #include "Util/GameClock/GameClock.h"
 #include "Game/SceneManager/SceneManager.h"
 
+#pragma region Setup Methods
+
 void ToggleTimestamps() {
 	Console::IncludeConsoleTimestamp();
 	Console::WriteLine("Application Start.");
@@ -69,6 +71,8 @@ void StartTicking() {
 	GameClock::Start();
 	Console::WriteLine("Game clock start successful.");
 }
+
+#pragma endregion Setup Methods
 
 void MainLoop() {
 	MSG msg = {};
