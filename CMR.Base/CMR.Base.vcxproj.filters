@@ -43,6 +43,15 @@
     <Filter Include="Source Files\Util\RenderPipeline">
       <UniqueIdentifier>{f67cf998-c04b-4e92-ae01-1ea8c16b1a99}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Util\Scene">
+      <UniqueIdentifier>{2426beb8-cf23-419d-9a15-14f9d41d4153}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Game">
+      <UniqueIdentifier>{195be32f-462c-4ab1-b81b-62d8f828eb80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Game\SceneManager">
+      <UniqueIdentifier>{f11c9032-3296-4c89-99c9-bf42f0836959}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MazeMain.cpp">
@@ -63,6 +72,9 @@
     <ClCompile Include="Util\RenderPipeline\DirectX.cpp">
       <Filter>Source Files\Util\RenderPipeline</Filter>
     </ClCompile>
+    <ClCompile Include="Game\SceneManager\SceneManager.cpp">
+      <Filter>Source Files\Game\SceneManager</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h">
@@ -79,6 +91,12 @@
     </ClInclude>
     <ClInclude Include="Util\RenderPipeline\DirectX.h">
       <Filter>Header Files\Util\RenderPipeline</Filter>
+    </ClInclude>
+    <ClInclude Include="Util\Scene\BaseScene.h">
+      <Filter>Header Files\Util\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\SceneManager\SceneManager.h">
+      <Filter>Header Files\Game\SceneManager</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

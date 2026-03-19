@@ -124,6 +124,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game\SceneManager\SceneManager.cpp" />
     <ClCompile Include="MazeMain.cpp" />
     <ClCompile Include="Util\Console\Console.cpp" />
     <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp" />
@@ -132,6 +133,7 @@
     <ClCompile Include="Util\Window\WindowMsg.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game\SceneManager\SceneManager.h" />
     <ClInclude Include="Util\Console\Console.h" />
     <ClInclude Include="Util\ErrorHandle\ErrHandle.h" />
     <ClInclude Include="Util\RenderPipeline\DirectX.h" />
