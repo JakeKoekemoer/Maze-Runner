@@ -36,7 +36,7 @@ Handles the Win32 message callback. Windows calls `HandleWindowMessage` whenever
 
 | Method | Description |
 |---|---|
-| `HandleWindowMessage(...)` | The window procedure. Currently handles `WM_DESTROY` by posting a quit message, which causes `MainLoop()` to exit. All other messages are forwarded to `DefWindowProc` for default handling. |
+| `HandleWindowMessage(...)` | The window procedure. Forwards every incoming message to `InputHandler::ProcessMessage()` first so the input system sees all events. Then handles `WM_DESTROY` by posting a quit message, which causes `MainLoop()` to exit. All other messages are forwarded to `DefWindowProc` for default handling. |
 
 ---
 
@@ -76,11 +76,13 @@ When the user closes the window, `WM_DESTROY` is received, `PostQuitMessage(0)` 
 
 ## Adding New Window Messages
 
-To respond to keyboard input, mouse clicks, or any other Windows event, add a new `case` inside `WindowMsg::HandleWindowMessage`:
+Standard keyboard and mouse input is handled automatically by `InputHandler` — you do not need to add message cases for `WM_KEYDOWN`, `WM_KEYUP`, `WM_MOUSEMOVE`, or `WM_LBUTTONDOWN`. See `Util/Input/README.md` for the full input API.
+
+For other Win32 events not covered by `InputHandler` (e.g. `WM_SIZE` for window resize, `WM_SETFOCUS`), add a new `case` inside `WindowMsg::HandleWindowMessage`:
 
 ```cpp
-case WM_KEYDOWN:
-    // handle key press
+case WM_SIZE:
+    // handle window resize
     return 0;
 ```
 

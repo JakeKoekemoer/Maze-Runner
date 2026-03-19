@@ -70,9 +70,12 @@ public:
 // Game/Scenes/MainMenuScene.cpp
 #include "MainMenuScene.h"
 #include "../../Util/RenderPipeline/DirectX.h"
+#include "../../Util/Renderer/QuadRenderer.h"
+#include "../../Util/Font/FontRenderer.h"
+#include "../../Util/Input/InputHandler.h"
 
 void MainMenuScene::OnEnter() {
-    // load menu assets
+    // load menu assets, reset state
 }
 
 void MainMenuScene::OnExit() {
@@ -80,12 +83,17 @@ void MainMenuScene::OnExit() {
 }
 
 void MainMenuScene::Update(float deltaTime) {
-    // check for input, animate menu items
+    if (InputHandler::IsKeyJustPressed(VK_RETURN)) {
+        // handle selection
+    }
 }
 
 void MainMenuScene::Render() {
     ID3D12GraphicsCommandList* cmdList = DirectX::GetCommandList();
-    // record draw calls here
+
+    // draw background, buttons, text using QuadRenderer and FontRenderer
+    QuadRenderer::DrawQuad(cmdList, 0.0f, 0.0f, 600.0f, 600.0f, 0.05f, 0.05f, 0.1f, 1.0f);
+    FontRenderer::DrawText(cmdList, "Maze Runner", 180.0f, 80.0f, 48.0f, 1.0f, 1.0f, 1.0f, 1.0f);
 }
 ```
 
@@ -97,6 +105,7 @@ void MainMenuScene::Render() {
 int main() {
     CreateMainWindow();
     AttachDirectX();
+    InitRenderers();
     StartTicking();
 
     SceneManager::SetScene(new MainMenuScene());

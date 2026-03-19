@@ -175,6 +175,11 @@ ID3D12GraphicsCommandList* DirectX::GetCommandList() {
 
 #pragma region Render Methods
 
+void DirectX::OpenCommandListForSetup() {
+	cmdAllocators[0]->Reset();
+	cmdList->Reset(cmdAllocators[0], nullptr);
+}
+
 void DirectX::RenderFrame() {
 	// 1. Figure out which back buffer we're targeting this frame
 	UINT frameIndex = ((IDXGISwapChain3*)swapChain)->GetCurrentBackBufferIndex();
@@ -199,7 +204,13 @@ void DirectX::RenderFrame() {
 	barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
 	cmdList->ResourceBarrier(1, &barrier);
 
-	// 5. Set render target and clear it
+	// 5. Set viewport and scissor rect (required for rasterization)
+	D3D12_VIEWPORT viewport = { 0.0f, 0.0f, (float)swapChainDescription.Width, (float)swapChainDescription.Height, 0.0f, 1.0f };
+	D3D12_RECT scissorRect = { 0, 0, (LONG)swapChainDescription.Width, (LONG)swapChainDescription.Height };
+	cmdList->RSSetViewports(1, &viewport);
+	cmdList->RSSetScissorRects(1, &scissorRect);
+
+	// 6. Set render target and clear it
 	UINT rtvDescriptorSize = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetViewHeap->GetCPUDescriptorHandleForHeapStart();
 	rtvHandle.ptr += frameIndex * rtvDescriptorSize;
@@ -209,20 +220,20 @@ void DirectX::RenderFrame() {
 
 	SceneManager::Render();
 
-	// 6. Transition back buffer: RENDER_TARGET → PRESENT
+	// 7. Transition back buffer: RENDER_TARGET → PRESENT
 	barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_RENDER_TARGET;
 	barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_PRESENT;
 	cmdList->ResourceBarrier(1, &barrier);
 
-	// 7. Close and execute
+	// 8. Close and execute
 	cmdList->Close();
 	ID3D12CommandList* lists[] = { cmdList };
 	commandQueue->ExecuteCommandLists(1, lists);
 
-	// 8. Present
+	// 9. Present
 	swapChain->Present(1, 0);
 
-	// 9. Signal the fence with the next value and store it for THIS frame slot
+	// 10. Signal the fence with the next value and store it for THIS frame slot
 	fenceValue++;
 	commandQueue->Signal(fence, fenceValue);
 	frameFenceValues[frameIndex] = fenceValue;

@@ -43,6 +43,12 @@ class DirectX {
 
 		static void RenderFrame();
 
+		// Opens the command list using allocator[0] for a one-off GPU upload.
+		// FontRenderer::Init() and similar startup operations use this to
+		// schedule resource uploads; they are responsible for closing,
+		// executing, and flushing the list themselves.
+		static void OpenCommandListForSetup();
+
 		static void SetGraphicalInterfaceFactory(IDXGIFactory4* factory);
 		static IDXGIFactory4* GetGraphicalInterfaceFactory();
 

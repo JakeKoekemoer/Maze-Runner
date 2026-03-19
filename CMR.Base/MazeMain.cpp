@@ -4,6 +4,9 @@
 #include "Util/ErrorHandle/ErrHandle.h"
 #include "Util/RenderPipeline/DirectX.h"
 #include "Util/GameClock/GameClock.h"
+#include "Util/Input/InputHandler.h"
+#include "Util/Renderer/QuadRenderer.h"
+#include "Util/Font/FontRenderer.h"
 #include "Game/SceneManager/SceneManager.h"
 
 #pragma region Setup Methods
@@ -72,6 +75,24 @@ void StartTicking() {
 	Console::WriteLine("Game clock start successful.");
 }
 
+void InitRenderers() {
+	Console::WriteLine("Renderer Init - START.");
+
+	bool quadOk = QuadRenderer::Init(DirectX::GetDevice());
+	Console::WriteLine(quadOk ? "QuadRenderer init successful." : "QuadRenderer init FAILED.");
+
+	DirectX::OpenCommandListForSetup();
+	bool fontOk = FontRenderer::Init(
+		DirectX::GetDevice(),
+		DirectX::GetCommandList(),
+		DirectX::GetCommandQueue()
+	);
+	Console::WriteLine(fontOk ? "FontRenderer init successful." : "FontRenderer init FAILED.");
+
+	Console::WriteLine("Renderer Init - END.");
+	Console::WriteLine("");
+}
+
 #pragma endregion Setup Methods
 
 void MainLoop() {
@@ -81,6 +102,9 @@ void MainLoop() {
 	while (running) {
 		// Tick over to the next value
 		GameClock::Tick();
+
+		// Snapshot input state for this frame
+		InputHandler::BeginFrame();
 
 		while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
 			if (msg.message == WM_QUIT)
@@ -101,6 +125,7 @@ int main() {
 	ToggleTimestamps();
 	CreateMainWindow();
 	AttachDirectX();
+	InitRenderers();
 	StartTicking();
 
 	// Actual Game Loop

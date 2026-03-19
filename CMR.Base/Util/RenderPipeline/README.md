@@ -62,14 +62,16 @@ An explicit instruction that tells the GPU a texture is changing how it is being
 3.  Reset cmdAllocators[frameIndex]      reclaim the allocator's memory
 4.  Reset cmdList                        open the command list for recording
 5.  ResourceBarrier PRESENT → RT         tell GPU this buffer is now a render target
-6.  OMSetRenderTargets                   tell GPU where to draw
-7.  ClearRenderTargetView                fill the buffer with the background colour
-8.  SceneManager::Render()               active scene records its draw calls here
-9.  ResourceBarrier RT → PRESENT         tell GPU this buffer is ready to display
-10. Close cmdList                        stop recording
-11. ExecuteCommandLists                  submit to the GPU queue
-12. Present                              flip buffers - show this frame on screen
-13. Signal fence                         mark this slot's work as submitted
+6.  RSSetViewports                       set the rasterisation viewport (full window)
+7.  RSSetScissorRects                    set the scissor clipping rect (full window)
+8.  OMSetRenderTargets                   tell GPU where to draw
+9.  ClearRenderTargetView                fill the buffer with the background colour
+10. SceneManager::Render()               active scene records its draw calls here
+11. ResourceBarrier RT → PRESENT         tell GPU this buffer is ready to display
+12. Close cmdList                        stop recording
+13. ExecuteCommandLists                  submit to the GPU queue
+14. Present                              flip buffers - show this frame on screen
+15. Signal fence                         mark this slot's work as submitted
 ```
 
 ---
@@ -115,6 +117,7 @@ The command list is already open and already has a render target set when `Scene
 | `SetupCommandAllocatorAndList()` | Creates 2 command allocators and 1 command list. |
 | `SetupGPUFence()` | Creates the fence and Windows event for synchronisation. |
 | `RenderFrame()` | Executes one full frame. Called every iteration of the main loop. |
+| `OpenCommandListForSetup()` | Resets allocator[0] and opens the command list for a one-off GPU upload. Used by renderer init code (e.g. `FontRenderer::Init()`) during startup to schedule texture uploads before the main loop begins. |
 | `GetCommandList()` | Returns the active command list. Used by scenes during `Render()`. |
 | `GetDevice()` | Returns the D3D12 device. Used when creating GPU resources. |
 | `GetCommandQueue()` | Returns the command queue. |
