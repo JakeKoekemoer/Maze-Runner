@@ -2,12 +2,15 @@
 #include <wtypes.h>
 #include "Util/Window/Window.h"
 #include "Util/ErrorHandle/ErrHandle.h";
+#include "Util/RenderPipeline/DirectX.h"
 
-int main() {
+void ToggleTimestamps() {
 	Console::IncludeConsoleTimestamp();
-	Console::WriteLine("Application Start");
+	Console::WriteLine("Application Start.");
+	Console::WriteLine("");
+}
 
-	// Get the handle to our current application
+void CreateMainWindow() {
 	Console::WriteLine("Retrieving HInstance handle.");
 	HINSTANCE hInstance = GetModuleHandle(NULL);
 	Console::WriteLine("hInstance retrieved. Setting window handle.");
@@ -15,10 +18,10 @@ int main() {
 	Window::SetHInstance(hInstance);
 	Console::WriteLine("Handle set successfully.");
 
-	Console::WriteLine("Creating main window");
+	Console::WriteLine("Creating main window.");
 	int WindowHandle = Window::CreateMainWindow();
 
-	if(WindowHandle == 0)
+	if (WindowHandle == 0)
 	{
 		std::string LastErr = ErrHandle::GetLastErrorMessage();
 		Console::WriteLine(LastErr);
@@ -26,6 +29,66 @@ int main() {
 	}
 	else
 		Console::WriteLine("Main window created succeessfuly.");
+	Console::WriteLine("");
+}
 
+void AttachDirectX() {
+	Console::WriteLine("DirectX Setup - START.");
+
+	DirectX::SetupDebugController();
+	Console::WriteLine("DirectX Debug Controller setup successful.");
+
+	DirectX::CreateGPUFactory();
+	Console::WriteLine("DirectX GPU Factory setup successful.");
+
+	DirectX::CreateDrawDevice();
+	Console::WriteLine("DirectX Draw Device setup successful.");
+
+	DirectX::SetupDirectXQueues();
+	Console::WriteLine("DirectX Queues setup successful.");
+
+	DirectX::SetupSwapChain();
+	Console::WriteLine("DirectX Swap Chain setup successful.");
+
+	DirectX::SetupRenderTargetViewHeap();
+	Console::WriteLine("DirectX Render Target View Heap setup successful.");
+
+	DirectX::SetupRenderTargets();
+	Console::WriteLine("DirectX Setup render targets successful.");
+
+	DirectX::SetupCommandAllocatorAndList();
+	Console::WriteLine("DirectX Command Allocator & Command List setup successful.");
+
+	DirectX::SetupGPUFence();
+	Console::WriteLine("DirectX GPU Fence setup succesful.");
+}
+
+void MainLoop() {
+	MSG msg = {};
+	bool running = true;
+
+	while (running) {
+		while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
+			if (msg.message == WM_QUIT)
+				running = false;
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+		}
+		
+		if (running)
+			DirectX::RenderFrame();
+	}
+}
+
+int main() {
+	// Setup for the Main Loop
+	ToggleTimestamps();
+	CreateMainWindow();
+	AttachDirectX();
+
+	// Actual Game Loop
+	MainLoop();
+
+	// Terminate with no error code.
 	return 0;
 }

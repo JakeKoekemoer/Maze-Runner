@@ -106,7 +106,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>d3d11.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d12.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -127,12 +127,14 @@
     <ClCompile Include="MazeMain.cpp" />
     <ClCompile Include="Util\Console\Console.cpp" />
     <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp" />
+    <ClCompile Include="Util\RenderPipeline\DirectX.cpp" />
     <ClCompile Include="Util\Window\Window.cpp" />
     <ClCompile Include="Util\Window\WindowMsg.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h" />
     <ClInclude Include="Util\ErrorHandle\ErrHandle.h" />
+    <ClInclude Include="Util\RenderPipeline\DirectX.h" />
     <ClInclude Include="Util\Window\Window.h" />
     <ClInclude Include="Util\Window\WindowMsg.h" />
   </ItemGroup>

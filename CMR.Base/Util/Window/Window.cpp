@@ -99,6 +99,7 @@ int Window::CreateMainWindow() {
     }
 
     ShowWindow(hwnd, SW_MAXIMIZE);
+    SetMainWindowHandle(hwnd);
 
     return 1;
 }

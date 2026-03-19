@@ -37,6 +37,12 @@
     <Filter Include="Source Files\Util\ErrorHandle">
       <UniqueIdentifier>{8afc906a-9582-4bf1-94b5-04b4b7d9a3b4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Util\RenderPipeline">
+      <UniqueIdentifier>{def61e3b-53d1-4745-a158-5d107c3c9641}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Util\RenderPipeline">
+      <UniqueIdentifier>{f67cf998-c04b-4e92-ae01-1ea8c16b1a99}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MazeMain.cpp">
@@ -54,6 +60,9 @@
     <ClCompile Include="Util\Window\WindowMsg.cpp">
       <Filter>Source Files\Util\Window</Filter>
     </ClCompile>
+    <ClCompile Include="Util\RenderPipeline\DirectX.cpp">
+      <Filter>Source Files\Util\RenderPipeline</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h">
@@ -67,6 +76,9 @@
     </ClInclude>
     <ClInclude Include="Util\Window\WindowMsg.h">
       <Filter>Header Files\Util\Window</Filter>
+    </ClInclude>
+    <ClInclude Include="Util\RenderPipeline\DirectX.h">
+      <Filter>Header Files\Util\RenderPipeline</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
