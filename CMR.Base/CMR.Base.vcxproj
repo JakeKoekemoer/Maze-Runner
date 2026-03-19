@@ -125,9 +125,11 @@
   <ItemGroup>
     <ClCompile Include="MazeMain.cpp" />
     <ClCompile Include="Util\Console\Console.cpp" />
+    <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h" />
+    <ClInclude Include="Util\ErrorHandle\ErrHandle.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

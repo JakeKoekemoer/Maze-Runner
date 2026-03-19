@@ -25,6 +25,12 @@
     <Filter Include="Source Files\Util\Console">
       <UniqueIdentifier>{392d89b2-7349-443a-bc0f-c72d7fd6b770}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Util\ErrorHandle">
+      <UniqueIdentifier>{cf916113-ea8a-449a-86c1-a6fd4313b56b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Util\ErrorHandle">
+      <UniqueIdentifier>{8afc906a-9582-4bf1-94b5-04b4b7d9a3b4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MazeMain.cpp">
@@ -33,10 +39,16 @@
     <ClCompile Include="Util\Console\Console.cpp">
       <Filter>Source Files\Util\Console</Filter>
     </ClCompile>
+    <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp">
+      <Filter>Source Files\Util\ErrorHandle</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h">
       <Filter>Header Files\Util\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Util\ErrorHandle\ErrHandle.h">
+      <Filter>Header Files\Util\ErrorHandle</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
