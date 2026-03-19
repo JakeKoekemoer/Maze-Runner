@@ -25,6 +25,12 @@
     <Filter Include="Source Files\Util\Console">
       <UniqueIdentifier>{392d89b2-7349-443a-bc0f-c72d7fd6b770}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Util\Window">
+      <UniqueIdentifier>{7aba25d8-5305-4ecd-8fe9-bce525eca80b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Util\Window">
+      <UniqueIdentifier>{5216a1cf-95cb-4887-a4fa-e37745e26190}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\Util\ErrorHandle">
       <UniqueIdentifier>{cf916113-ea8a-449a-86c1-a6fd4313b56b}</UniqueIdentifier>
     </Filter>
@@ -39,16 +45,28 @@
     <ClCompile Include="Util\Console\Console.cpp">
       <Filter>Source Files\Util\Console</Filter>
     </ClCompile>
+    <ClCompile Include="Util\Window\Window.cpp">
+      <Filter>Source Files\Util\Window</Filter>
+    </ClCompile>
     <ClCompile Include="Util\ErrorHandle\ErrHandle.cpp">
       <Filter>Source Files\Util\ErrorHandle</Filter>
+    </ClCompile>
+    <ClCompile Include="Util\Window\WindowMsg.cpp">
+      <Filter>Source Files\Util\Window</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Util\Console\Console.h">
       <Filter>Header Files\Util\Console</Filter>
     </ClInclude>
+    <ClInclude Include="Util\Window\Window.h">
+      <Filter>Header Files\Util\Window</Filter>
+    </ClInclude>
     <ClInclude Include="Util\ErrorHandle\ErrHandle.h">
       <Filter>Header Files\Util\ErrorHandle</Filter>
+    </ClInclude>
+    <ClInclude Include="Util\Window\WindowMsg.h">
+      <Filter>Header Files\Util\Window</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
